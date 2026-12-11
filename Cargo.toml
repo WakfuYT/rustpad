@@ -1,0 +1,24 @@
+[package]
+name = "rustpad"
+version = "0.1.0"
+edition = "2021"
+description = "A fast Notepad++-style text and code editor for Windows"
+license = "MIT"
+repository = "https://github.com/WakfuYT/rustpad"
+
+[dependencies]
+eframe = "0.29"
+syntect = { version = "5.2", default-features = false, features = ["default-fancy"] }
+fancy-regex = "0.13"
+encoding_rs = "0.8"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+directories = "5"
+walkdir = "2"
+similar = "2"
+ureq = { version = "2", features = ["json"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
